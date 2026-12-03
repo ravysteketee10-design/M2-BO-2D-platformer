@@ -1,8 +1,6 @@
-using JetBrains.Annotations;
 using System.Collections;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -12,6 +10,7 @@ public class Player : MonoBehaviour
     public Transform groundCheck;
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
+    public Image HealthImage;
     private Rigidbody2D rb;
     private bool isGrounded;
 
@@ -19,6 +18,7 @@ public class Player : MonoBehaviour
     private Animator animator;
     public int extraJumpsValue = 1;
     private int extraJumps;
+    
 
     void Start()
     {
@@ -27,6 +27,7 @@ public class Player : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
 
         extraJumps = extraJumpsValue;
+
     }
 
     void Update()
@@ -52,6 +53,8 @@ public class Player : MonoBehaviour
             }
         }
         SetAnimation(MoveInput);
+
+        HealthImage.fillAmount = health / 100f;
     }
     private void FixedUpdate()
     {

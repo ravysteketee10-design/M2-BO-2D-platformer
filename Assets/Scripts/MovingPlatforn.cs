@@ -38,5 +38,6 @@ public class MovingPlatforn : MonoBehaviour
         {
             collision.transform.SetParent(null);
         }
+
     }
 }
