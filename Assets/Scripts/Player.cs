@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
+    public int Coins;
     public int health = 100;
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
@@ -97,7 +98,7 @@ public class Player : MonoBehaviour
             {
                 Die();
             }
-        }   
+        }
     }
 
     private IEnumerator BlinkRed()
