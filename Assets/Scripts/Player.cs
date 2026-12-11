@@ -12,10 +12,15 @@ public class Player : MonoBehaviour
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
     public Image HealthImage;
+
+    public AudioClip JumpClip;
+    public AudioClip HurtClip;
     private Rigidbody2D rb;
     private bool isGrounded;
 
     private SpriteRenderer spriteRenderer;
+
+    private AudioSource audioSource;
     private Animator animator;
     public int extraJumpsValue = 1;
     private int extraJumps;
@@ -26,6 +31,7 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
 
         extraJumps = extraJumpsValue;
 
@@ -46,11 +52,13 @@ public class Player : MonoBehaviour
             if (isGrounded)
             {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                PlaySFX(JumpClip);
             }
             else if (extraJumps > 0)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 extraJumps --;
+                PlaySFX(JumpClip);
             }
         }
         SetAnimation(MoveInput);
@@ -90,6 +98,7 @@ public class Player : MonoBehaviour
     {
         if (collision.gameObject.tag == "Damage")
         {
+            PlaySFX(HurtClip);
             health -= 25;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(BlinkRed());
@@ -110,6 +119,12 @@ public class Player : MonoBehaviour
     }
     private void Die()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+    public void PlaySFX(AudioClip audioClip, float volume = 1f)
+    {
+        audioSource.clip = audioClip;
+        audioSource.volume = volume;
+        audioSource.Play();
     }
 }
