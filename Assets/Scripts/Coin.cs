@@ -1,15 +1,23 @@
 using UnityEngine;
+using TMPro;
 
 public class Coin : MonoBehaviour
 {
     public AudioClip coinClip;
+    private TextMeshProUGUI coinText;
+    public int CoinToGive = 1;
+    private void Start()
+    {
+        coinText = GameObject.FindWithTag("CoinText").GetComponent<TextMeshProUGUI>();
+    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if(collision.gameObject.tag == "Player")
         {
             Player player = collision.gameObject.GetComponent<Player>();
-            player.Coins += 1;
+            player.Coins += CoinToGive;
             player.PlaySFX(coinClip, 0.2f);
+            coinText.text = player.Coins.ToString();
             Destroy(gameObject);
         }
     }

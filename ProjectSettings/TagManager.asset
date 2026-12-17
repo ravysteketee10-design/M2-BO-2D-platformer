@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Damage
   - UltraDamage
+  - CoinText
+  - BouncePad
   layers:
   - Default
   - TransparentFX

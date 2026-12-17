@@ -3,10 +3,17 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public void StartGame()
+    public GameObject startMainMenu;
+    public GameObject LevelSelect;
+    public void StartGame(string SceneName)
     {
-        SceneManager.LoadScene("GameScene");
+        SceneManager.LoadScene(SceneName);
         Time.timeScale = 1;
+    }
+    public void GoToLevelSelect()
+    {
+        startMainMenu.SetActive(false);
+        LevelSelect.SetActive(true);
     }
     public void QuitGame()
     {
